@@ -1,0 +1,97 @@
+/* Style général */
+body {
+     background: url("../static/images/hera_scan_bg.png") no-repeat center center fixed;
+    font-family: 'Segoe UI', sans-serif;
+    margin: 0;
+    padding: 0;
+}
+
+/* Container commun */
+.container {
+    background-color: #ffffff;
+    padding: 40px;
+    border-radius: 15px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+    max-width: 500px;
+    margin: 50px auto;
+    text-align: center;
+}
+
+/* Titres */
+h1, h2 {
+    color: #5a189a;
+    margin-bottom: 20px;
+}
+
+p {
+    color: #555;
+    line-height: 1.5;
+}
+
+/* Boutons */
+button {
+    padding: 12px 24px;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    cursor: pointer;
+    margin: 10px 0;
+    transition: background-color 0.3s;
+}
+
+button:hover {
+    opacity: 0.9;
+}
+
+/* Boutons spécifiques */
+.btn-analyser {
+    background-color: #5a189a;
+    color: white;
+}
+
+.btn-analyser:hover {
+    background-color: #7b2cbf;
+}
+
+.btn-retour {
+    background-color: #1e3a8a;
+    color: #fff;
+}
+
+.btn-retour:hover {
+    background-color: #3749d4;
+}
+
+/* Textarea pour analyse */
+textarea {
+    width: 100%;
+    padding: 12px;
+    margin-top: 10px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    resize: vertical;
+    min-height: 100px;
+}
+
+/* Résultat */
+.result {
+    margin-top: 20px;
+    padding: 15px;
+    border-radius: 8px;
+    font-weight: bold;
+}
+
+.result.safe {
+    background: #e8f5e9;
+    color: #2e7d32;
+}
+
+.result.offensive {
+    background: #ffebee;
+    color: #c62828;
+}
+
+/* Liens */
+a {
+    text-decoration: none;
+}

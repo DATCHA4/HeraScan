@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Inscription - HeraScan</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 40px;
+       background: url("../static/images/hera_scan_bg.png") no-repeat center center fixed;
+    }
+    .container {
+      max-width: 400px;
+      margin: auto;
+      padding: 20px;
+      background: white;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+    h2 {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+    input, select {
+      width: 100%;
+      padding: 10px;
+      margin: 8px 0;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+    }
+    button {
+      width: 100%;
+      padding: 10px;
+      background: #4CAF50;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+    button:hover {
+      background: #45a049;
+    }
+    a {
+      display: block;
+      text-align: center;
+      margin-top: 15px;
+      color: #4CAF50;
+      text-decoration: none;
+    }
+    a:hover {
+      text-decoration: underline;
+    }
+    .flash {
+      color: red;
+      text-align: center;
+      margin-bottom: 10px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>Créer un compte</h2>
+
+    <!-- Messages d'erreur Flask -->
+    {% with messages = get_flashed_messages() %}
+      {% if messages %}
+        <div class="flash">{{ messages[0] }}</div>
+      {% endif %}
+    {% endwith %}
+
+    <form method="POST" action="/signup">
+      <input type="text" name="fullname" placeholder="Nom complet" required>
+      <input type="number" name="birthyear" placeholder="Année de naissance" min="1900" max="2025" required>
+
+      <select name="gender" required>
+        <option value="">-- Sélectionnez votre genre --</option>
+        <option value="Femme">Femme</option>
+        <option value="Homme">Homme</option>
+        <option value="Autre">Autre</option>
+      </select>
+
+      <input type="text" name="job" placeholder="Fonction" required>
+      <input type="email" name="email" placeholder="Email" required>
+      <input type="password" name="password" placeholder="Mot de passe (min. 6 caractères)" minlength="6" required>
+
+      <button type="submit">S'inscrire</button>
+    </form>
+
+    <a href="/login">Déjà inscrit ? Connectez-vous</a>
+  </div>
+</body>
+</html>
